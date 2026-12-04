@@ -1,0 +1,5 @@
+# Fins de ligne LF dans le dépôt, pour que Prettier et la CI voient les mêmes fichiers que sous Windows.
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.woff binary
