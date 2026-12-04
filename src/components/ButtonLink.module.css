@@ -1,0 +1,68 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.md {
+  padding: 12px 22px;
+  font-size: 0.95rem;
+}
+
+.lg {
+  padding: 16px 28px;
+  font-size: 1.05rem;
+}
+
+/* Corail, texte blanc en gras : contraste suffisant pour un texte grand et gras. */
+.primary {
+  background: var(--coral);
+  color: #fff;
+  border: 2px solid var(--coral);
+}
+.primary:hover {
+  background: var(--coral-dark);
+  border-color: var(--coral-dark);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--green);
+  border: 2px solid var(--border);
+}
+.secondary:hover {
+  border-color: var(--green);
+  background: var(--surface-soft);
+}
+
+/* Sur fond vert (bandeaux, en-tête de page). */
+.ghost-light {
+  background: transparent;
+  color: var(--cream);
+  border: 2px solid rgba(255, 248, 236, 0.45);
+}
+.ghost-light:hover {
+  border-color: var(--cream);
+  background: rgba(255, 248, 236, 0.08);
+}

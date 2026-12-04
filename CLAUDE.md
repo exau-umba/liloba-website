@@ -1,0 +1,28 @@
+# CLAUDE.md — Liloba Website (site web)
+
+Ce dépôt est le **site web** de Liloba (`exau-umba/liloba-website`). Le contexte commun (projet, règles, vocabulaire) est dans `../CLAUDE.md`, lu automatiquement. Les docs sont dans `../docs/`. Ne pas toucher aux autres dépôts depuis ici.
+
+## Stack
+- React 19 + TypeScript, Vite, react-router-dom (routes `/`, `/confidentialite`, `/conditions`), iconoir-react (icônes de la charte), react-markdown (pages légales, chargées à la demande).
+- CSS simple : variables dans `src/index.css`, un module CSS par composant ou page. Pas de framework CSS.
+- Site **statique** (`npm run build` → `dist/`). Hébergement et nom de domaine pas encore choisis. L'hébergeur devra renvoyer toutes les routes vers `index.html` (application d'une seule page).
+
+## Règles propres au site
+1. **Vrai texte biblique seulement.** Les versets de la démo (`src/content/demoVerses.ts`) sont extraits de `../liloba_app/assets/db/bible-fr.db`. Pour en changer, relancer l'extraction, ne jamais taper un verset à la main.
+2. **Aucun traceur :** ni statistiques, ni cookie, ni ressource chargée depuis un autre domaine (polices Poppins dans `public/fonts/`, avec leur licence OFL). La politique de confidentialité le dit.
+3. **Textes légaux** (`src/content/*.md`) : copies de `../docs/play-store/`. Les garder identiques.
+4. **Vocabulaire public :** « marche sans Internet ». Liloba n'est jamais réservée à la RDC ; dire qu'elle y est née est permis.
+5. **Charte** (`../docs/charte-graphique.md`) : vert `#0B5D4B`, corail `#E8573A`, crème `#FFF8EC`, Poppins, icônes Iconoir, sans effets de brillance. Sur fond vert, un texte corail utilise `--coral-on-green` (le corail de marque n'y atteint pas le contraste AA).
+6. **Accessibilité :** lisible dès 360 px et à 200 % de zoom, contraste AA, navigation au clavier, animations coupées si `prefers-reduced-motion`.
+7. Tutoiement, phrases courtes, chaleureux.
+
+## Branches et commits
+Modèle `dev` → `staging` → `main`, comme les autres dépôts. Conventional Commits en français, **sans aucune mention de Claude**. Ne rien commiter ni pousser sans demande explicite d'Exaucé.
+
+## Commandes
+```powershell
+npm install
+npm run dev
+npm run build
+npm run lint
+```

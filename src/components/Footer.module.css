@@ -1,0 +1,94 @@
+.footer {
+  background: var(--green-dark);
+  color: rgba(255, 248, 236, 0.78);
+  padding-top: 64px;
+  font-size: 0.95rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+  gap: 40px;
+  padding-bottom: 48px;
+}
+
+.logo {
+  height: 40px;
+  width: auto;
+  margin-bottom: 18px;
+}
+
+.about p {
+  max-width: 34ch;
+}
+
+.origin {
+  margin-top: 12px;
+  color: var(--cream);
+  font-weight: 500;
+}
+
+.col h2 {
+  margin-bottom: 14px;
+  color: var(--cream);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.col ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.col a {
+  color: rgba(255, 248, 236, 0.78);
+  text-decoration: none;
+}
+
+.col a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  word-break: break-all;
+}
+
+.mail svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 20px 28px;
+  border-top: 1px solid rgba(255, 248, 236, 0.12);
+  font-size: 0.85rem;
+  color: rgba(255, 248, 236, 0.6);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .about {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
