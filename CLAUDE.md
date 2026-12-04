@@ -6,7 +6,7 @@ Ce dépôt est le **site web** de Liloba (`exau-umba/liloba-website`). Le contex
 
 - React 19 + TypeScript, Vite, react-router-dom (routes `/`, `/confidentialite`, `/conditions`), iconoir-react (icônes de la charte), react-markdown (pages légales, chargées à la demande).
 - CSS simple : variables dans `src/index.css`, un module CSS par composant ou page. Pas de framework CSS.
-- Site **statique** (`npm run build` → `dist/`). Hébergement et nom de domaine pas encore choisis. L'hébergeur devra renvoyer toutes les routes vers `index.html` (application d'une seule page).
+- Site **statique** (`npm run build` → `dist/`), hébergé sur **Cloudflare Pages** (décidé le 5 déc. 2026 ; pas encore de nom de domaine). Procédure et réglages dans `DEPLOIEMENT.md`. En-têtes HTTP (CSP, cache) dans `public/_headers` : une nouvelle ressource externe y serait bloquée, et c'est voulu.
 
 ## Règles propres au site
 
