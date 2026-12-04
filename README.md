@@ -11,7 +11,13 @@ npm install
 npm run dev      # http://localhost:5173
 npm run build    # site statique dans dist/
 npm run lint
+npm run format          # met en forme le code (Prettier)
+npm run check:trackers  # après build : aucun traceur ni ressource externe
 ```
+
+Mise en ligne : Cloudflare Pages, voir [DEPLOIEMENT.md](DEPLOIEMENT.md).
+
+La CI (GitHub Actions) vérifie le format, l'analyse, la compilation, l'absence de traceur et de secret à chaque demande de fusion.
 
 ## Organisation
 

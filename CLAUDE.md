@@ -3,11 +3,13 @@
 Ce dépôt est le **site web** de Liloba (`exau-umba/liloba-website`). Le contexte commun (projet, règles, vocabulaire) est dans `../CLAUDE.md`, lu automatiquement. Les docs sont dans `../docs/`. Ne pas toucher aux autres dépôts depuis ici.
 
 ## Stack
+
 - React 19 + TypeScript, Vite, react-router-dom (routes `/`, `/confidentialite`, `/conditions`), iconoir-react (icônes de la charte), react-markdown (pages légales, chargées à la demande).
 - CSS simple : variables dans `src/index.css`, un module CSS par composant ou page. Pas de framework CSS.
-- Site **statique** (`npm run build` → `dist/`). Hébergement et nom de domaine pas encore choisis. L'hébergeur devra renvoyer toutes les routes vers `index.html` (application d'une seule page).
+- Site **statique** (`npm run build` → `dist/`), hébergé sur **Cloudflare Pages** (décidé le 5 déc. 2026 ; pas encore de nom de domaine). Procédure et réglages dans `DEPLOIEMENT.md`. En-têtes HTTP (CSP, cache) dans `public/_headers` : une nouvelle ressource externe y serait bloquée, et c'est voulu.
 
 ## Règles propres au site
+
 1. **Vrai texte biblique seulement.** Les versets de la démo (`src/content/demoVerses.ts`) sont extraits de `../liloba_app/assets/db/bible-fr.db`. Pour en changer, relancer l'extraction, ne jamais taper un verset à la main.
 2. **Aucun traceur :** ni statistiques, ni cookie, ni ressource chargée depuis un autre domaine (polices Poppins dans `public/fonts/`, avec leur licence OFL). La politique de confidentialité le dit.
 3. **Textes légaux** (`src/content/*.md`) : copies de `../docs/play-store/`. Les garder identiques.
@@ -17,12 +19,20 @@ Ce dépôt est le **site web** de Liloba (`exau-umba/liloba-website`). Le contex
 7. Tutoiement, phrases courtes, chaleureux.
 
 ## Branches et commits
+
 Modèle `dev` → `staging` → `main`, comme les autres dépôts. Conventional Commits en français, **sans aucune mention de Claude**. Ne rien commiter ni pousser sans demande explicite d'Exaucé.
 
 ## Commandes
+
 ```powershell
 npm install
 npm run dev
 npm run build
 npm run lint
+npm run format          # Prettier (la CI vérifie avec format:check)
+npm run check:trackers  # après build : aucun traceur, aucune ressource externe
 ```
+
+## CI (`.github/workflows/ci.yml`)
+
+À chaque PR et envoi sur `dev`, `staging`, `main` : format (Prettier), analyse (oxlint, avertissements bloquants), types et compilation, contrôle « aucun traceur » (`tool/ci/check-no-trackers.mjs`), recherche de secrets (Gitleaks). Dependabot propose les mises à jour vers `dev`.

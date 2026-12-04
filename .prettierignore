@@ -1,0 +1,6 @@
+dist
+node_modules
+package-lock.json
+public
+# Copies des textes de docs/play-store : on les garde identiques à la source.
+src/content/*.md

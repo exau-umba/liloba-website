@@ -178,9 +178,21 @@ function Features() {
 }
 
 const screens = [
-  { src: '/images/capture-01.webp', title: 'Rechercher', alt: 'Écran d’accueil de Liloba avec la barre de recherche et des exemples' },
-  { src: '/images/capture-02.webp', title: 'Lire le verset', alt: 'Verset Romains 12:10 affiché avec son thème et les actions copier, partager, taille' },
-  { src: '/images/capture-03.webp', title: 'Partager en image', alt: 'Fenêtre de partage d’un verset en image, sur fond blanc' },
+  {
+    src: '/images/capture-01.webp',
+    title: 'Rechercher',
+    alt: 'Écran d’accueil de Liloba avec la barre de recherche et des exemples',
+  },
+  {
+    src: '/images/capture-02.webp',
+    title: 'Lire le verset',
+    alt: 'Verset Romains 12:10 affiché avec son thème et les actions copier, partager, taille',
+  },
+  {
+    src: '/images/capture-03.webp',
+    title: 'Partager en image',
+    alt: 'Fenêtre de partage d’un verset en image, sur fond blanc',
+  },
   { src: '/images/capture-04.webp', title: 'Garder ses favoris', alt: 'Liste des versets favoris' },
 ]
 
@@ -208,9 +220,21 @@ function Screens() {
 
 const commitments = [
   { icon: <Gift aria-hidden />, title: 'Gratuite pour tous', text: 'Aucune fonction payante pour lire ou chercher.' },
-  { icon: <Lock aria-hidden />, title: 'Aucune donnée vendue', text: 'Tes recherches et tes favoris restent sur ton téléphone.' },
-  { icon: <ShieldCheck aria-hidden />, title: 'Pas de publicité intrusive', text: 'Rien ne vient couper ta lecture ni orienter les résultats.' },
-  { icon: <Check aria-hidden />, title: 'Relue par des humains', text: 'La recherche par idée passe par des thèmes relus, pas par une IA qui invente.' },
+  {
+    icon: <Lock aria-hidden />,
+    title: 'Aucune donnée vendue',
+    text: 'Tes recherches et tes favoris restent sur ton téléphone.',
+  },
+  {
+    icon: <ShieldCheck aria-hidden />,
+    title: 'Pas de publicité intrusive',
+    text: 'Rien ne vient couper ta lecture ni orienter les résultats.',
+  },
+  {
+    icon: <Check aria-hidden />,
+    title: 'Relue par des humains',
+    text: 'La recherche par idée passe par des thèmes relus, pas par une IA qui invente.',
+  },
 ]
 
 function Commitments() {

@@ -1,0 +1,62 @@
+name: CI
+
+# Contrôles à chaque demande de fusion et à chaque envoi sur dev, staging ou main.
+on:
+  pull_request:
+    branches: [dev, staging, main]
+  push:
+    branches: [dev, staging, main]
+  workflow_dispatch:
+
+# Un nouvel envoi sur la même branche annule le contrôle précédent (économise des minutes).
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Qualité (format, analyse, compilation, aucun traceur)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Dépendances
+        run: npm ci
+
+      - name: Format
+        run: npm run format:check
+
+      - name: Analyse
+        run: npm run lint
+
+      - name: Types et compilation
+        run: npm run build
+
+      - name: Aucun traceur (dépendances et ressources externes)
+        run: npm run check:trackers
+
+  secrets:
+    name: Recherche de secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Sur une PR, Gitleaks lit la liste des commits de la PR : il lui faut ce droit en plus.
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # tout l'historique : un secret supprimé plus tard reste dans les anciens commits
+
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
