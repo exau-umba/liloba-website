@@ -13,6 +13,16 @@ export const site = {
   appStoreUrl: null as string | null,
 } as const
 
+/** Réseaux sociaux de Liloba (simples liens : rien n'est chargé depuis ces sites). */
+export const socials = [
+  { id: 'whatsapp', label: 'Chaîne WhatsApp', url: 'https://whatsapp.com/channel/0029Vb9HD08J3juuDZC6X90v' },
+  { id: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/liloba.bible' },
+  { id: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/liloba.bible' },
+  { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/liloba' },
+] as const
+
+export type SocialId = (typeof socials)[number]['id']
+
 export const routes = {
   home: '/',
   privacy: '/confidentialite',
