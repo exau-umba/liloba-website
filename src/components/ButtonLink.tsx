@@ -5,7 +5,7 @@ import styles from './ButtonLink.module.css'
 type Props = {
   href: string
   children: ReactNode
-  variant?: 'primary' | 'secondary' | 'ghost-light' | 'light'
+  variant?: 'primary' | 'secondary' | 'ghost-light'
   size?: 'md' | 'lg'
   icon?: ReactNode
 }

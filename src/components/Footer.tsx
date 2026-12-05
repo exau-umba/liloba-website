@@ -11,12 +11,12 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className="container">
-        <div className={`brand-bg ${styles.follow}`}>
+        <div className={styles.follow}>
           <div>
             <h2>Suis l’aventure Liloba</h2>
             <p>Les nouveautés, les versions de test et les coulisses, sur tes réseaux.</p>
           </div>
-          <SocialLinks tone="onGreen" />
+          <SocialLinks tone="onCream" />
         </div>
 
         <div className={styles.grid}>

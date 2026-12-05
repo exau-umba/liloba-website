@@ -590,12 +590,11 @@ function FinalCta() {
   return (
     <section className={styles.ctaSection}>
       <div className="container">
-        <Reveal effect="zoom" className={styles.cta}>
-          <div className={styles.ctaPattern} aria-hidden />
+        <Reveal effect="zoom" className={`brand-bg ${styles.cta}`}>
           <h2>Prêt à retrouver tes versets&nbsp;?</h2>
           <p>Rejoins les testeurs : essaie l’appli avant tout le monde et dis-nous ce qui marche et ce qui coince.</p>
           <div className={styles.ctaActions}>
-            <ButtonLink href={site.testerFormUrl} size="lg" variant="light" icon={<ArrowRight aria-hidden />}>
+            <ButtonLink href={site.testerFormUrl} size="lg" icon={<ArrowRight aria-hidden />}>
               Devenir testeur
             </ButtonLink>
             <ButtonLink href={`mailto:${site.contactEmail}`} size="lg" variant="ghost-light">
