@@ -1,10 +1,8 @@
 import {
   ArrowRight,
   Check,
-  Gift,
-  HalfMoon,
   Heart,
-  Lock,
+  LightBulbOn,
   OpenBook,
   Search,
   ShareAndroid,
@@ -14,7 +12,11 @@ import {
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ButtonLink } from '../components/ButtonLink.tsx'
+import { CountUp } from '../components/CountUp.tsx'
+import { Reveal } from '../components/Reveal.tsx'
 import { SearchDemo } from '../components/SearchDemo.tsx'
+import { bookCount, bookNames, featuredVerse, readerPassage, verseCount } from '../content/bibleFacts.ts'
+import { demoVerses } from '../content/demoVerses.ts'
 import { routes, site } from '../site.ts'
 import styles from './HomePage.module.css'
 
@@ -22,81 +24,388 @@ export function HomePage() {
   return (
     <>
       <Hero />
-      <HowItWorks />
+      <Books />
       <Features />
+      <Why />
+      <HowItWorks />
       <Screens />
-      <Commitments />
+      <Word />
       <Faq />
       <FinalCta />
     </>
   )
 }
 
-function SectionHeading({ eyebrow, title, children }: { eyebrow: string; title: ReactNode; children?: ReactNode }) {
+function SectionHeading({
+  eyebrow,
+  title,
+  children,
+  align = 'center',
+}: {
+  eyebrow: string
+  title: ReactNode
+  children?: ReactNode
+  align?: 'center' | 'left'
+}) {
   return (
-    <div className={styles.heading}>
-      <p className={styles.eyebrow}>{eyebrow}</p>
+    <Reveal className={`${styles.heading} ${align === 'left' ? styles.headingLeft : ''}`}>
+      <p className="eyebrow">{eyebrow}</p>
       <h2>{title}</h2>
       {children && <p className={styles.lead}>{children}</p>}
-    </div>
+    </Reveal>
   )
 }
+
+/* ---------- Haut de page ---------- */
 
 function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
-      <div className={styles.rings} aria-hidden />
+      <div className={styles.glow} aria-hidden />
       <div className={`container ${styles.heroInner}`}>
-        <div className={styles.heroText}>
-          <p className={styles.pill}>Appli Bible gratuite · marche sans Internet</p>
+        <div className={styles.intro}>
+          <p className={styles.pill}>
+            <span className={styles.pillDot} aria-hidden />
+            Appli Bible gratuite · marche sans Internet
+          </p>
+        </div>
+        <div className={styles.intro} style={{ animationDelay: '80ms' }}>
           <h1 id="hero-title">
-            Tu te souviens d’une phrase, <span>mais pas du verset&nbsp;?</span>
+            Tu te souviens d’une phrase,
+            <br className="br-wide" /> mais pas du{' '}
+            <span className="nowrap">
+              <span className="highlight">verset</span>&nbsp;?
+            </span>
           </h1>
+        </div>
+        <div className={styles.intro} style={{ animationDelay: '160ms' }}>
           <p className={styles.heroLead}>
             Tape quelques mots, une idée ou une référence. Liloba retrouve le verset en un instant, même sans connexion,
             et n’affiche que le vrai texte biblique.
           </p>
-          <div className={styles.heroActions}>
-            <ButtonLink href={site.testerFormUrl} size="lg" icon={<ArrowRight aria-hidden />}>
-              Devenir testeur
-            </ButtonLink>
-            <ButtonLink href="/#comment-ca-marche" size="lg" variant="ghost-light">
-              Voir comment ça marche
-            </ButtonLink>
-          </div>
-          <ul className={styles.badges}>
+        </div>
+        <div className={`${styles.intro} ${styles.heroActions}`} style={{ animationDelay: '240ms' }}>
+          <ButtonLink href={site.testerFormUrl} size="lg" icon={<ArrowRight aria-hidden />}>
+            Devenir testeur
+          </ButtonLink>
+          <ButtonLink href="/#fonctionnalites" size="lg" variant="ghost-light">
+            Découvrir l’appli
+          </ButtonLink>
+        </div>
+        <div className={styles.intro} style={{ animationDelay: '320ms' }}>
+          <ul className={styles.facts}>
             <li>
-              <WifiOff aria-hidden /> Sans Internet
+              <Check aria-hidden /> Sans Internet
             </li>
             <li>
-              <Gift aria-hidden /> Gratuite
+              <Check aria-hidden /> Gratuite
             </li>
             <li>
-              <OpenBook aria-hidden /> Vrai texte
+              <Check aria-hidden /> Louis Segond 1910
+            </li>
+            <li>
+              <Check aria-hidden /> Android et iPhone
             </li>
           </ul>
-          <p className={styles.availability}>Android : test en cours · iPhone : bientôt</p>
         </div>
-        <div className={styles.heroDemo}>
-          <SearchDemo />
+
+        <div className={`${styles.intro} ${styles.introZoom} ${styles.stage}`} style={{ animationDelay: '200ms' }}>
+          <div className={styles.stageRings} aria-hidden />
+          <div className={styles.stageDemo}>
+            <SearchDemo />
+          </div>
+          <figure className={styles.stagePhone}>
+            <div className={styles.phoneFrame}>
+              <img
+                src="/images/capture-01.webp"
+                alt="Écran d’accueil de Liloba avec la barre de recherche"
+                width={540}
+                height={960}
+                fetchPriority="high"
+              />
+            </div>
+          </figure>
+        </div>
+        <p className={styles.availability}>Android : test en cours · iPhone : bientôt</p>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Bandeau des livres ---------- */
+
+function Books() {
+  const half = Math.ceil(bookNames.length / 2)
+  const rows = [bookNames.slice(0, half), bookNames.slice(half)]
+  return (
+    <section className={styles.books} aria-labelledby="livres-titre">
+      <Reveal className="container">
+        <h2 id="livres-titre" className={styles.booksTitle}>
+          Les <span className="highlight">{bookCount} livres</span> de la Bible,
+          <br className="br-wide" /> dans le vrai texte Louis Segond 1910.
+        </h2>
+      </Reveal>
+      <div className={styles.marquee} aria-hidden>
+        {rows.map((row, i) => (
+          <div key={i} className={`${styles.marqueeTrack} ${i === 1 ? styles.reverse : ''}`}>
+            {[...row, ...row].map((name, j) => (
+              <span key={j} className={styles.book}>
+                {name}
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Fonctionnalités, en rangées ---------- */
+
+const [phraseDemo, ideaDemo, , keywordsDemo] = demoVerses
+
+type FeatureRow = {
+  icon: ReactNode
+  title: string
+  text: string
+  example: { label: string; value: ReactNode }
+  visual: ReactNode
+}
+
+const featureRows: FeatureRow[] = [
+  {
+    icon: <Search aria-hidden />,
+    title: 'Une phrase à moitié retenue',
+    text: 'Tu te souviens de quelques mots, pas du texte exact ? Liloba cherche dans les 31 170 versets, classe les plus proches et surligne les mots trouvés.',
+    example: { label: 'Tu tapes', value: `« ${phraseDemo.query} »` },
+    visual: <PhraseVisual />,
+  },
+  {
+    icon: <LightBulbOn aria-hidden />,
+    title: 'Une idée, un besoin',
+    text: 'La peur, le pardon, la fatigue… Des thèmes relus par des personnes relient tes mots aux bons versets. Aucune IA n’invente de texte : tu ne lis que la Bible.',
+    example: { label: 'Tu tapes', value: `« ${ideaDemo.query} »` },
+    visual: <IdeaVisual />,
+  },
+  {
+    icon: <OpenBook aria-hidden />,
+    title: 'Une référence, directement',
+    text: 'Tape « Jean 3 16 » comme tu le dirais : le chapitre s’ouvre sur le bon verset. Tu lis la suite, tu changes la taille du texte, en clair ou en sombre.',
+    example: { label: 'Tu tapes', value: '« Jean 3 16 »' },
+    visual: <ReaderVisual />,
+  },
+  {
+    icon: <Heart aria-hidden />,
+    title: 'Garde et partage',
+    text: 'Mets en favori les versets qui te parlent et partage-les en image sur WhatsApp. Favoris et recherches restent sur ton téléphone, et tu peux tout effacer.',
+    example: { label: 'Partage', value: 'en image, fond vert ou blanc' },
+    visual: <ShareVisual />,
+  },
+]
+
+function Features() {
+  return (
+    <section id="fonctionnalites" className={styles.section}>
+      <div className="container">
+        <SectionHeading eyebrow="Fonctionnalités" title="Simple. Léger. Fidèle.">
+          Quatre façons de chercher, un seul résultat : le vrai verset.
+        </SectionHeading>
+        <div className={styles.rows}>
+          {featureRows.map((row) => (
+            <Reveal key={row.title} as="article" className={styles.row}>
+              <div className={styles.rowText}>
+                <h3>
+                  <span className={styles.rowIcon}>{row.icon}</span>
+                  {row.title}
+                </h3>
+                <p>{row.text}</p>
+                <div className={styles.rowLinks}>
+                  <ButtonLink href={site.testerFormUrl} icon={<ArrowRight aria-hidden />}>
+                    Essayer l’appli
+                  </ButtonLink>
+                </div>
+                <p className={styles.example}>
+                  <span>{row.example.label}</span> {row.example.value}
+                </p>
+              </div>
+              <div className={styles.rowVisual} aria-hidden>
+                {row.visual}
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
   )
 }
 
+function MiniSearch({ query }: { query: string }) {
+  return (
+    <div className={styles.miniSearch}>
+      <Search />
+      <span>{query}</span>
+    </div>
+  )
+}
+
+function MiniCard({ reference, text, className = '' }: { reference: string; text: ReactNode; className?: string }) {
+  return (
+    <div className={`${styles.miniCard} ${className}`}>
+      <p className={styles.miniRef}>{reference}</p>
+      <p className={styles.miniText}>{text}</p>
+      <p className={styles.miniTranslation}>Louis Segond 1910</p>
+    </div>
+  )
+}
+
+/** Surligne des mots dans un verset (affichage seulement : le texte reste identique). */
+function highlightWords(text: string, words: string[]) {
+  const pattern = new RegExp(`(${words.join('|')})`, 'gi')
+  return text.split(pattern).map((part, i) => (i % 2 === 1 ? <mark key={i}>{part}</mark> : part))
+}
+
+function PhraseVisual() {
+  return (
+    <div className={styles.visualStack}>
+      <MiniSearch query={phraseDemo.query} />
+      <p className={styles.visualMeta}>Les versets les plus proches d’abord</p>
+      <MiniCard reference={phraseDemo.reference} text={highlightWords(phraseDemo.text, ['patiente'])} />
+    </div>
+  )
+}
+
+const themeChips = ['Peur de l’avenir', 'Paix', 'Pardon', 'Fatigue', 'Solitude', 'Espérance']
+
+function IdeaVisual() {
+  return (
+    <div className={styles.visualStack}>
+      <MiniSearch query={ideaDemo.query} />
+      <ul className={styles.themeChips}>
+        {themeChips.map((t, i) => (
+          <li key={t} className={i === 0 ? styles.themeActive : ''}>
+            {t}
+          </li>
+        ))}
+      </ul>
+      <MiniCard reference={ideaDemo.reference} text={ideaDemo.text} />
+    </div>
+  )
+}
+
+function ReaderVisual() {
+  return (
+    <div className={styles.reader}>
+      <div className={styles.readerBar}>
+        <span>
+          {readerPassage.book} {readerPassage.chapter}
+        </span>
+        <span className={styles.readerAa}>Aa</span>
+      </div>
+      {readerPassage.verses.map((v) => (
+        <p key={v.v} className={v.v === 16 ? styles.readerFocus : ''}>
+          <sup>{v.v}</sup> {v.text}
+        </p>
+      ))}
+    </div>
+  )
+}
+
+function ShareVisual() {
+  const favorites = demoVerses.slice(0, 3)
+  return (
+    <div className={styles.shareLayout}>
+      <ul className={styles.favorites}>
+        {favorites.map((f) => (
+          <li key={f.reference}>
+            <Heart />
+            {f.reference}
+          </li>
+        ))}
+      </ul>
+      <div className={styles.shareCard}>
+        <p className={styles.shareText}>« {keywordsDemo.text} »</p>
+        <p className={styles.shareRef}>{keywordsDemo.reference}</p>
+        <span className={styles.shareButton}>
+          <ShareAndroid /> WhatsApp
+        </span>
+      </div>
+    </div>
+  )
+}
+
+/* ---------- Pourquoi Liloba : bande sombre de chiffres ---------- */
+
+const stats = [
+  { value: bookCount, unit: 'livres', text: 'Ancien et Nouveau Testament, au complet.' },
+  { value: verseCount, unit: 'versets', text: 'Le texte Louis Segond 1910, sans un mot changé.' },
+  { value: 4, unit: 'façons de chercher', text: 'Phrase, mots-clés, idée ou référence.' },
+  { value: 0, unit: 'connexion', text: 'Toute la Bible est dans l’appli : pas de data dépensée.' },
+  { value: 0, unit: 'donnée collectée', text: 'Tes recherches et tes favoris restent chez toi.' },
+  { value: 0, unit: 'abonnement', text: 'Lire et chercher, c’est gratuit, pour tout le monde.' },
+]
+
+const commitments = [
+  'Gratuite pour tous, financée par des subventions et des dons facultatifs',
+  'Aucune donnée vendue, aucun sponsor ne touche aux résultats',
+  'Pas de publicité intrusive',
+  'Recherche par idée relue par des humains',
+]
+
+function Why() {
+  return (
+    <section id="engagements" className={styles.why}>
+      <div className={`container ${styles.whyInner}`}>
+        <Reveal className={styles.whyText}>
+          <p className={`eyebrow ${styles.eyebrowOnDark}`}>Pourquoi Liloba</p>
+          <h2>
+            La Parole, <span className="highlight">partout</span> avec toi.
+          </h2>
+          <p>
+            La data coûte cher et la connexion lâche souvent. Liloba est pensée pour ça : légère, rapide, même sur un
+            petit téléphone, et fidèle au texte.
+          </p>
+          <ul className={styles.commitments}>
+            {commitments.map((c) => (
+              <li key={c}>
+                <ShieldCheck aria-hidden />
+                {c}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+        <ul className={styles.stats}>
+          {stats.map((s, i) => (
+            <Reveal as="li" key={s.unit} delay={i * 70} className={styles.stat}>
+              <p className={styles.statValue}>
+                {s.value === 0 ? '0' : <CountUp value={s.value} />}
+                <span>{s.unit}</span>
+              </p>
+              <p>{s.text}</p>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Comment ça marche ---------- */
+
 const steps = [
   {
+    icon: <Search aria-hidden />,
     title: 'Tape ce dont tu te souviens',
-    text: 'Une phrase à moitié retenue, quelques mots, une idée comme « j’ai peur de l’avenir » ou une référence comme « Jean 3 16 ».',
+    text: 'Une phrase à moitié retenue, quelques mots, une idée ou une référence.',
   },
   {
+    icon: <WifiOff aria-hidden />,
     title: 'Liloba retrouve le verset',
-    text: 'La recherche se fait sur ton téléphone, en un instant, même en mode avion. Les mots trouvés sont surlignés.',
+    text: 'La recherche se fait sur ton téléphone, en un instant, même en mode avion.',
   },
   {
+    icon: <OpenBook aria-hidden />,
     title: 'Lis, garde, partage',
-    text: 'Ouvre le chapitre entier, mets le verset en favori ou partage-le en image sur WhatsApp.',
+    text: 'Ouvre le chapitre, mets le verset en favori ou partage-le en image.',
   },
 ]
 
@@ -104,18 +413,19 @@ function HowItWorks() {
   return (
     <section id="comment-ca-marche" className={styles.section}>
       <div className="container">
-        <SectionHeading eyebrow="Comment ça marche" title="Trois secondes entre ton souvenir et le verset">
-          Pas besoin de connaître la référence ni le texte exact.
+        <SectionHeading eyebrow="Comment ça marche" title="Comment ça marche ?" align="left">
+          Trois gestes entre ton souvenir et le verset. Pas besoin de connaître la référence.
         </SectionHeading>
         <ol className={styles.steps}>
           {steps.map((step, i) => (
-            <li key={step.title} className={styles.step}>
+            <Reveal as="li" key={step.title} delay={i * 110} className={styles.step}>
               <span className={styles.stepNumber} aria-hidden>
-                {i + 1}
+                {String(i + 1).padStart(2, '0')}
               </span>
+              <span className={styles.stepIcon}>{step.icon}</span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </div>
@@ -123,59 +433,7 @@ function HowItWorks() {
   )
 }
 
-const features = [
-  {
-    icon: <Search aria-hidden />,
-    title: 'Une recherche qui te comprend',
-    text: 'Phrase, mots-clés, idée ou référence : Liloba cherche dans toute la Bible et classe les versets les plus proches.',
-  },
-  {
-    icon: <WifiOff aria-hidden />,
-    title: 'Marche sans Internet',
-    text: 'Toute la Bible est dans l’appli. Pas de data dépensée, pas d’attente : elle marche partout, tout le temps.',
-  },
-  {
-    icon: <OpenBook aria-hidden />,
-    title: 'Le vrai texte, rien d’autre',
-    text: 'La Bible Louis Segond 1910, sans aucune modification. Liloba n’invente jamais un verset.',
-  },
-  {
-    icon: <ShareAndroid aria-hidden />,
-    title: 'Partage en image',
-    text: 'Une belle carte du verset, sur fond vert ou blanc, prête pour ton statut WhatsApp.',
-  },
-  {
-    icon: <Heart aria-hidden />,
-    title: 'Favoris et recherches récentes',
-    text: 'Garde les versets qui te parlent. Tout reste sur ton téléphone, et tu peux tout effacer.',
-  },
-  {
-    icon: <HalfMoon aria-hidden />,
-    title: 'Confortable à lire',
-    text: 'Mode clair ou sombre, texte agrandi : la lecture s’adapte à toi. Légère, même sur les petits téléphones.',
-  },
-]
-
-function Features() {
-  return (
-    <section id="fonctionnalites" className={`${styles.section} ${styles.soft}`}>
-      <div className="container">
-        <SectionHeading eyebrow="Fonctionnalités" title="Tout ce qu’il faut, rien de trop">
-          Une appli simple, pensée pour retrouver un verset vite et le garder près de toi.
-        </SectionHeading>
-        <ul className={styles.features}>
-          {features.map((f) => (
-            <li key={f.title} className={styles.feature}>
-              <span className={styles.featureIcon}>{f.icon}</span>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
+/* ---------- Captures ---------- */
 
 const screens = [
   {
@@ -198,19 +456,24 @@ const screens = [
 
 function Screens() {
   return (
-    <section className={styles.section} aria-label="L’appli en images">
+    <section className={`${styles.section} ${styles.soft}`} aria-labelledby="captures-titre">
       <div className="container">
-        <SectionHeading eyebrow="L’appli en images" title="Simple dès le premier regard" />
+        <Reveal className={styles.heading}>
+          <p className="eyebrow">L’appli en images</p>
+          <h2 id="captures-titre">
+            Simple dès le <span className="highlight">premier regard</span>
+          </h2>
+        </Reveal>
         <ul className={styles.screens}>
-          {screens.map((s) => (
-            <li key={s.src}>
-              <figure className={styles.phone}>
+          {screens.map((s, i) => (
+            <Reveal as="li" key={s.src} delay={i * 90}>
+              <figure className={styles.screen}>
                 <div className={styles.phoneFrame}>
                   <img src={s.src} alt={s.alt} width={540} height={960} loading="lazy" decoding="async" />
                 </div>
                 <figcaption>{s.title}</figcaption>
               </figure>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>
@@ -218,52 +481,46 @@ function Screens() {
   )
 }
 
-const commitments = [
-  { icon: <Gift aria-hidden />, title: 'Gratuite pour tous', text: 'Aucune fonction payante pour lire ou chercher.' },
-  {
-    icon: <Lock aria-hidden />,
-    title: 'Aucune donnée vendue',
-    text: 'Tes recherches et tes favoris restent sur ton téléphone.',
-  },
-  {
-    icon: <ShieldCheck aria-hidden />,
-    title: 'Pas de publicité intrusive',
-    text: 'Rien ne vient couper ta lecture ni orienter les résultats.',
-  },
-  {
-    icon: <Check aria-hidden />,
-    title: 'Relue par des humains',
-    text: 'La recherche par idée passe par des thèmes relus, pas par une IA qui invente.',
-  },
-]
+/* ---------- La Parole (grande citation) ---------- */
 
-function Commitments() {
+function Word() {
+  // « Ta parole est une lampe à mes pieds, » puis « Et une lumière sur mon sentier. » mis en avant.
+  const cut = featuredVerse.text.indexOf(' Et ')
+  const first = cut > 0 ? featuredVerse.text.slice(0, cut + 1) : featuredVerse.text
+  const second = cut > 0 ? featuredVerse.text.slice(cut + 1) : ''
   return (
-    <section id="engagements" className={styles.commitments}>
-      <div className={styles.rings} aria-hidden />
-      <div className="container">
-        <div className={`${styles.heading} ${styles.headingLight}`}>
-          <p className={styles.eyebrow}>Nos engagements</p>
-          <h2>
-            La Parole, <span>sans conditions</span>
+    <section className={styles.section} aria-labelledby="parole-titre">
+      <div className={`container ${styles.word}`}>
+        <Reveal>
+          <p className="eyebrow">Liloba, « la parole » en lingala</p>
+          <h2 id="parole-titre" className="visually-hidden">
+            La Parole
           </h2>
-          <p className={styles.lead}>
-            Liloba vit de subventions et de dons facultatifs. Aucun sponsor ne peut influencer les résultats.
-          </p>
-        </div>
-        <ul className={styles.commitmentList}>
-          {commitments.map((c) => (
-            <li key={c.title}>
-              <span className={styles.commitmentIcon}>{c.icon}</span>
-              <h3>{c.title}</h3>
-              <p>{c.text}</p>
-            </li>
-          ))}
-        </ul>
+        </Reveal>
+        <Reveal as="figure" delay={100} className={styles.quote}>
+          <blockquote>
+            <p>
+              {first}
+              {second && <span>{second}</span>}
+            </p>
+          </blockquote>
+          <figcaption>
+            <span className={styles.quoteMark} aria-hidden>
+              <OpenBook />
+            </span>
+            <span>
+              <strong>{featuredVerse.reference}</strong>
+              <br />
+              Louis Segond 1910
+            </span>
+          </figcaption>
+        </Reveal>
       </div>
     </section>
   )
 }
+
+/* ---------- Questions ---------- */
 
 const questions: { q: string; a: ReactNode }[] = [
   {
@@ -313,42 +570,41 @@ function Faq() {
   return (
     <section id="questions" className={`${styles.section} ${styles.soft}`}>
       <div className={`container ${styles.faqLayout}`}>
-        <SectionHeading eyebrow="Questions fréquentes" title="Tu te demandes peut-être…">
+        <SectionHeading eyebrow="Questions fréquentes" title="Tu te demandes peut-être…" align="left">
           Une autre question ? Écris-nous à <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
         </SectionHeading>
-        <div className={styles.faq}>
+        <Reveal className={styles.faq}>
           {questions.map((item) => (
             <details key={item.q} className={styles.faqItem}>
               <summary>{item.q}</summary>
               <p>{item.a}</p>
             </details>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   )
 }
 
+/* ---------- Appel final ---------- */
+
 function FinalCta() {
   return (
-    <section className={styles.section}>
+    <section className={styles.ctaSection}>
       <div className="container">
-        <div className={styles.cta}>
-          <div>
-            <h2>
-              Aide-nous à construire <span>Liloba</span>
-            </h2>
-            <p>Rejoins les testeurs : essaie l’appli avant tout le monde et dis-nous ce qui marche et ce qui coince.</p>
-          </div>
+        <Reveal effect="zoom" className={styles.cta}>
+          <div className={styles.ctaPattern} aria-hidden />
+          <h2>Prêt à retrouver tes versets&nbsp;?</h2>
+          <p>Rejoins les testeurs : essaie l’appli avant tout le monde et dis-nous ce qui marche et ce qui coince.</p>
           <div className={styles.ctaActions}>
-            <ButtonLink href={site.testerFormUrl} size="lg" icon={<ArrowRight aria-hidden />}>
+            <ButtonLink href={site.testerFormUrl} size="lg" variant="light" icon={<ArrowRight aria-hidden />}>
               Devenir testeur
             </ButtonLink>
-            <ButtonLink href={`mailto:${site.contactEmail}`} size="lg" variant="secondary">
+            <ButtonLink href={`mailto:${site.contactEmail}`} size="lg" variant="ghost-light">
               Nous écrire
             </ButtonLink>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

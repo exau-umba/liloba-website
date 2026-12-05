@@ -10,7 +10,8 @@ Ce dépôt est le **site web** de Liloba (`exau-umba/liloba-website`). Le contex
 
 ## Règles propres au site
 
-1. **Vrai texte biblique seulement.** Les versets de la démo (`src/content/demoVerses.ts`) sont extraits de `../liloba_app/assets/db/bible-fr.db`. Pour en changer, relancer l'extraction, ne jamais taper un verset à la main.
+1. **Vrai texte biblique seulement.** Les versets de la démo (`src/content/demoVerses.ts`), les noms des livres, le verset mis en avant et le passage du lecteur (`src/content/bibleFacts.ts`, généré par `tool/content/gen_bible_facts.py`) sont extraits de `../liloba_app/assets/db/bible-fr.db`. Pour en changer, relancer l'extraction, ne jamais taper un verset à la main.
+   Ne jamais inventer de témoignage, de chiffre ni de résultat : le site ne montre que ce qui est vrai.
 2. **Aucun traceur :** ni statistiques, ni cookie, ni ressource chargée depuis un autre domaine (polices Poppins dans `public/fonts/`, avec leur licence OFL). La politique de confidentialité le dit.
 3. **Textes légaux** (`src/content/*.md`) : copies de `../docs/play-store/`. Les garder identiques.
 4. **Vocabulaire public :** « marche sans Internet ». Liloba n'est jamais réservée à la RDC ; dire qu'elle y est née est permis.

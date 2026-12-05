@@ -1,15 +1,15 @@
 import { Menu, Xmark } from 'iconoir-react'
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import logo from '../assets/brand/logo-horizontal.svg'
+import logo from '../assets/brand/logo-horizontal-blanc.svg'
 import { site } from '../site.ts'
 import { ButtonLink } from './ButtonLink.tsx'
 import styles from './Header.module.css'
 
 const navItems = [
-  { href: '/#comment-ca-marche', label: 'Comment ça marche' },
   { href: '/#fonctionnalites', label: 'Fonctionnalités' },
-  { href: '/#engagements', label: 'Nos engagements' },
+  { href: '/#engagements', label: 'Pourquoi Liloba' },
+  { href: '/#comment-ca-marche', label: 'Comment ça marche' },
   { href: '/#questions', label: 'Questions' },
 ]
 
