@@ -1,15 +1,43 @@
 .footer {
-  background: var(--green-dark);
-  color: rgba(255, 248, 236, 0.78);
-  padding-top: 64px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-soft);
+  background: #fff;
+  color: var(--text-muted);
   font-size: 0.95rem;
+}
+
+/* Bloc « suivre » : dégradé de marque, liens vers les réseaux (aucune donnée collectée ici). */
+.follow {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 48px;
+  padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 48px);
+  border-radius: var(--radius-lg);
+  color: rgba(255, 248, 236, 0.9);
+  --mark-size: 340px;
+  --mark-x: 72%;
+  --mark-y: 35%;
+  --mark-opacity: 0.08;
+}
+
+.follow h2 {
+  color: #fff;
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 1.8rem);
+}
+
+.follow p {
+  margin-top: 6px;
 }
 
 .grid {
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
   gap: 40px;
-  padding-bottom: 48px;
+  padding-block: 56px 40px;
 }
 
 .logo {
@@ -19,21 +47,22 @@
 }
 
 .about p {
-  max-width: 34ch;
+  max-width: 36ch;
 }
 
 .origin {
   margin-top: 12px;
-  color: var(--cream);
+  color: var(--green);
   font-weight: 500;
 }
 
 .col h2 {
-  margin-bottom: 14px;
-  color: var(--cream);
-  font-size: 0.95rem;
+  margin-bottom: 16px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .col ul {
@@ -45,12 +74,12 @@
 }
 
 .col a {
-  color: rgba(255, 248, 236, 0.78);
+  color: var(--text);
   text-decoration: none;
 }
 
 .col a:hover {
-  color: #fff;
+  color: var(--coral-text);
   text-decoration: underline;
 }
 
@@ -65,6 +94,7 @@
   width: 18px;
   height: 18px;
   flex-shrink: 0;
+  color: var(--green);
 }
 
 .bottom {
@@ -73,9 +103,8 @@
   justify-content: space-between;
   gap: 8px 24px;
   padding-block: 20px 28px;
-  border-top: 1px solid rgba(255, 248, 236, 0.12);
+  border-top: 1px solid var(--border-soft);
   font-size: 0.85rem;
-  color: rgba(255, 248, 236, 0.6);
 }
 
 @media (max-width: 900px) {

@@ -22,9 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -44,6 +44,9 @@ jobs:
       - name: Aucun traceur (dépendances et ressources externes)
         run: npm run check:trackers
 
+      - name: Tests de la fonction de contact (sans envoi réel)
+        run: npm run test:functions
+
   secrets:
     name: Recherche de secrets
     runs-on: ubuntu-latest
@@ -53,7 +56,7 @@ jobs:
       contents: read
       pull-requests: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # tout l'historique : un secret supprimé plus tard reste dans les anciens commits
 

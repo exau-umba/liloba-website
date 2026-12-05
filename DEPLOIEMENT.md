@@ -39,6 +39,22 @@ La politique de confidentialité dit que le site ne collecte rien : tout script 
 - Pas de fichier `404.html` : Cloudflare Pages sert alors `index.html` pour toute adresse inconnue, et c'est l'application qui affiche `/confidentialite`, `/conditions` ou la page « introuvable ».
 - `public/robots.txt` : le site peut être indexé.
 
+## Formulaire de contact (envoi par e-mail avec Resend)
+
+La page `/contact` envoie à `POST /api/contact` (fichier `functions/api/contact.ts`). Cloudflare Pages détecte le dossier `functions/` tout seul. La fonction vérifie le message et le transmet par e-mail ; rien n'est stocké.
+
+1. Créer un compte sur **resend.com** avec l'adresse **liloba.bible@gmail.com** (sans domaine vérifié, Resend n'envoie qu'à l'adresse du compte : c'est exactement ce qu'il faut ici).
+2. Resend → **API Keys** → **Create API Key**, permission **Sending access** seulement. Copier la clé (elle ne s'affiche qu'une fois).
+3. Cloudflare → projet Pages → **Settings** → **Variables and Secrets** → **Add** :
+   - `RESEND_API_KEY` = la clé, type **Secret**, pour **Production** et **Preview**.
+   - Facultatif : `CONTACT_TO` (boîte qui reçoit, par défaut `liloba.bible@gmail.com`) et `CONTACT_FROM` (par défaut `Liloba <onboarding@resend.dev>`).
+4. **Redéployer** (Deployments → dernier déploiement → Retry) : les variables ne s'appliquent qu'aux nouveaux déploiements.
+5. Essayer le formulaire sur l'adresse de prévisualisation, puis vérifier la boîte (et les indésirables).
+
+Sans la clé, le formulaire répond « indisponible » et propose d'écrire depuis sa messagerie. Plus tard, avec un nom de domaine : le vérifier dans Resend et passer `CONTACT_FROM` à une adresse du domaine (ex. `contact@…`), pour que les e-mails n'arrivent pas en indésirables.
+
+La clé ne doit **jamais** être écrite dans le dépôt (Gitleaks la bloquerait).
+
 ## Après la première mise en ligne
 
 - Remplacer dans la Play Console l'adresse de la politique de confidentialité (page Notion) par `https://<projet>.pages.dev/confidentialite`, et les conditions par `/conditions`.
