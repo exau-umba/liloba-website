@@ -37,9 +37,9 @@
   --coral: #e8573a;
   --coral-dark: #c9442a;
   --cream: #fff8ec;
-  /* Vert nuit : haut de page et bandeaux sombres (fin du dégradé de marque, assombrie). */
-  --night: #031f19;
   --gradient: linear-gradient(135deg, var(--green-light) 0%, var(--green) 55%, var(--green-dark) 100%);
+  /* Fonds sombres : dégradé de marque, comme les visuels (clair en haut à gauche, foncé en bas). */
+  --brand-gradient: linear-gradient(160deg, var(--green-light) 0%, var(--green) 45%, var(--green-dark) 100%);
   /* Fonds sous du texte : on part du vert Parole, pour garder le contraste du texte corail clair. */
   --gradient-text: linear-gradient(135deg, var(--green) 0%, #084a3c 55%, var(--green-dark) 100%);
 
@@ -66,7 +66,7 @@
   --shadow-lg: 0 24px 60px rgba(4, 42, 34, 0.18);
 
   --container: 1160px;
-  --header-h: 72px;
+  --header-h: 64px;
 
   color-scheme: light;
 }
@@ -79,7 +79,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 16px);
+  scroll-padding-top: calc(var(--header-h) + 28px);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -153,6 +153,38 @@ button {
   background: var(--coral);
   color: #fff;
   line-height: 1.15;
+}
+
+.brand-bg {
+  /* Dégradé de marque avec la loupe-livre en filigrane crème, très transparente (comme les visuels). */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--brand-gradient);
+}
+
+.brand-bg::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url('/images/filigrane-loupe.svg') no-repeat var(--mark-x, 92%) var(--mark-y, 30%) /
+    var(--mark-size, 640px);
+  opacity: var(--mark-opacity, 0.07);
+  pointer-events: none;
+}
+
+/* Surtitre sur fond vert : crème dans une pastille (le corail n'y est pas assez lisible). */
+.eyebrow-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 248, 236, 0.14);
+  color: var(--cream);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .nowrap {

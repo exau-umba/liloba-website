@@ -66,14 +66,3 @@
   border-color: var(--cream);
   background: rgba(255, 248, 236, 0.08);
 }
-
-/* Blanc, texte vert : sur un bloc corail ou vert. */
-.light {
-  background: #fff;
-  color: var(--green-dark);
-  border: 2px solid #fff;
-}
-.light:hover {
-  background: var(--cream);
-  border-color: var(--cream);
-}

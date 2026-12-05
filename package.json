@@ -10,7 +10,8 @@
     "lint": "oxlint --deny-warnings",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check:trackers": "node tool/ci/check-no-trackers.mjs"
+    "check:trackers": "node tool/ci/check-no-trackers.mjs",
+    "test:functions": "node --experimental-strip-types --no-warnings --test tool/ci/test-contact.mjs"
   },
   "dependencies": {
     "iconoir-react": "^7.12.2",

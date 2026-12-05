@@ -11,7 +11,7 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className="container">
-        <div className={styles.follow}>
+        <div className={`brand-bg ${styles.follow}`}>
           <div>
             <h2>Suis l’aventure Liloba</h2>
             <p>Les nouveautés, les versions de test et les coulisses, sur tes réseaux.</p>
@@ -33,13 +33,16 @@ export function Footer() {
             <h2>Liloba</h2>
             <ul>
               <li>
-                <Link to="/#fonctionnalites">Fonctionnalités</Link>
+                <Link to={routes.features}>Fonctionnalités</Link>
               </li>
               <li>
-                <Link to="/#comment-ca-marche">Comment ça marche</Link>
+                <Link to={routes.about}>À propos</Link>
               </li>
               <li>
-                <Link to="/#questions">Questions fréquentes</Link>
+                <Link to={routes.faq}>Questions fréquentes</Link>
+              </li>
+              <li>
+                <Link to={routes.contact}>Contact</Link>
               </li>
               <li>
                 <a href={site.testerFormUrl} target="_blank" rel="noopener noreferrer">
