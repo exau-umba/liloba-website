@@ -2,6 +2,7 @@ import { Mail } from 'iconoir-react'
 import { Link } from 'react-router-dom'
 import logo from '../assets/brand/logo-horizontal-blanc.svg'
 import { routes, site } from '../site.ts'
+import { SocialLinks } from './SocialLinks.tsx'
 import styles from './Footer.module.css'
 
 const year = new Date().getFullYear()
@@ -57,6 +58,8 @@ export function Footer() {
             <Mail aria-hidden />
             {site.contactEmail}
           </a>
+          <h2 className={styles.followTitle}>Suivre Liloba</h2>
+          <SocialLinks />
         </div>
       </div>
 
