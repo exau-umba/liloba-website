@@ -18,7 +18,7 @@ export const socials = [
   { id: 'whatsapp', label: 'Chaîne WhatsApp', url: 'https://whatsapp.com/channel/0029Vb9HD08J3juuDZC6X90v' },
   { id: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/liloba.bible' },
   { id: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/liloba.bible' },
-  { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/liloba' },
+  { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/company/liloba' },
 ] as const
 
 export type SocialId = (typeof socials)[number]['id']
