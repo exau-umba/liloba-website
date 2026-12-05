@@ -44,6 +44,9 @@ jobs:
       - name: Aucun traceur (dépendances et ressources externes)
         run: npm run check:trackers
 
+      - name: Tests de la fonction de contact (sans envoi réel)
+        run: npm run test:functions
+
   secrets:
     name: Recherche de secrets
     runs-on: ubuntu-latest

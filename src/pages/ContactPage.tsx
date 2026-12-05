@@ -1,31 +1,20 @@
-import { ArrowRight, Mail, Whatsapp } from 'iconoir-react'
-import { useId, useState, type FormEvent } from 'react'
+import { ArrowRight, CheckCircle, Mail, Whatsapp } from 'iconoir-react'
+import { useId, useRef, useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { ButtonLink } from '../components/ButtonLink.tsx'
 import { PageHero } from '../components/PageHero.tsx'
 import { Reveal } from '../components/Reveal.tsx'
 import { SocialLinks } from '../components/SocialLinks.tsx'
 import { usePageTitle } from '../components/usePageTitle.ts'
+import { contactLimits, contactTopics as topics, type ContactTopic } from '../content/contactTopics.ts'
 import sections from '../sections/sections.module.css'
-import { site, socials } from '../site.ts'
+import { routes, site, socials } from '../site.ts'
 import styles from './ContactPage.module.css'
-
-type Topic = { id: string; label: string; hint: string }
-
-const topics: Topic[] = [
-  { id: 'question', label: 'Poser une question', hint: 'Sur l’appli, son fonctionnement, ta version…' },
-  { id: 'suggestion', label: 'Faire une suggestion', hint: 'Une idée, un thème, un verset qui manque.' },
-  { id: 'probleme', label: 'Signaler un problème', hint: 'Une recherche ratée, un bug, un affichage.' },
-  { id: 'testeur', label: 'Devenir testeur', hint: 'Essayer l’appli avant tout le monde.' },
-  { id: 'aider', label: 'Aider le projet', hint: 'Relecture des thèmes, lingala, développement, design.' },
-  { id: 'soutenir', label: 'Soutenir Liloba', hint: 'Don, église partenaire, sponsoring éthique.' },
-  { id: 'presse', label: 'Presse et partenariats', hint: 'Médias, associations, programmes.' },
-  { id: 'autre', label: 'Autre chose', hint: 'Tout le reste, on lit tout.' },
-]
 
 const whatsapp = socials.find((s) => s.id === 'whatsapp')
 
-/** Ouvre la messagerie de la personne avec le message prêt : le site n'envoie ni n'enregistre rien. */
-function mailtoLink(topic: Topic, name: string, message: string) {
+/** Secours si l'envoi échoue : la messagerie de la personne s'ouvre avec le message prêt. */
+function mailtoLink(topic: ContactTopic, name: string, message: string) {
   const subject = `[Liloba] ${topic.label}${name ? ` · ${name}` : ''}`
   const body = `${message}\n\n${name ? `— ${name}` : ''}`.trim()
   return `mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
@@ -35,17 +24,42 @@ export function ContactPage() {
   usePageTitle('Contact')
   const [topicId, setTopicId] = useState<string>('')
   const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
-  const [opened, setOpened] = useState(false)
+  const [website, setWebsite] = useState('')
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  // Moment d'ouverture de la page : un envoi trop rapide trahit un robot.
+  const [openedAt] = useState(() => performance.now())
+  const statusRef = useRef<HTMLDivElement>(null)
   const nameId = useId()
+  const emailId = useId()
   const messageId = useId()
   const topic = topics.find((t) => t.id === topicId)
+  const canSend = Boolean(topic && email.trim() && message.trim().length >= contactLimits.messageMin)
 
-  function submit(event: FormEvent) {
+  async function submit(event: FormEvent) {
     event.preventDefault()
-    if (!topic || !message.trim()) return
-    window.location.href = mailtoLink(topic, name.trim(), message.trim())
-    setOpened(true)
+    if (!topic || !canSend || status === 'sending') return
+    setStatus('sending')
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          topic: topic.id,
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+          website,
+          elapsed: Math.round(event.timeStamp - openedAt),
+        }),
+      })
+      const result = (await response.json().catch(() => null)) as { ok?: boolean } | null
+      setStatus(response.ok && result?.ok ? 'sent' : 'error')
+    } catch {
+      setStatus('error')
+    }
+    statusRef.current?.focus()
   }
 
   return (
@@ -65,78 +79,143 @@ export function ContactPage() {
       <section className={sections.section}>
         <div className={`container ${styles.layout}`}>
           <Reveal className={styles.card}>
-            <form onSubmit={submit} noValidate={false}>
-              <fieldset className={styles.topics}>
-                <legend>
-                  Pourquoi nous écris-tu&nbsp;? <span aria-hidden>*</span>
-                </legend>
-                <div className={styles.topicGrid}>
-                  {topics.map((t) => (
-                    <label key={t.id} className={`${styles.topic} ${t.id === topicId ? styles.selected : ''}`}>
-                      <input
-                        type="radio"
-                        name="rubrique"
-                        value={t.id}
-                        checked={t.id === topicId}
-                        onChange={() => setTopicId(t.id)}
-                        required
-                      />
-                      <span className={styles.topicLabel}>{t.label}</span>
-                      <span className={styles.topicHint}>{t.hint}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
+            {status === 'sent' ? (
+              <div className={styles.sent} ref={statusRef} tabIndex={-1} role="status">
+                <CheckCircle aria-hidden />
+                <h2>Merci, ton message est bien parti&nbsp;!</h2>
+                <p>
+                  On te répond à <strong>{email.trim()}</strong>. Pense à regarder aussi dans les courriers
+                  indésirables.
+                </p>
+                <button
+                  type="button"
+                  className={styles.again}
+                  onClick={() => {
+                    setMessage('')
+                    setStatus('idle')
+                  }}
+                >
+                  Écrire un autre message
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={submit}>
+                <fieldset className={styles.topics}>
+                  <legend>
+                    Pourquoi nous écris-tu&nbsp;? <span aria-hidden>*</span>
+                  </legend>
+                  <div className={styles.topicGrid}>
+                    {topics.map((t) => (
+                      <label key={t.id} className={`${styles.topic} ${t.id === topicId ? styles.selected : ''}`}>
+                        <input
+                          type="radio"
+                          name="rubrique"
+                          value={t.id}
+                          checked={t.id === topicId}
+                          onChange={() => setTopicId(t.id)}
+                          required
+                        />
+                        <span className={styles.topicLabel}>{t.label}</span>
+                        <span className={styles.topicHint}>{t.hint}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
 
-              {topicId === 'testeur' ? (
-                <div className={styles.testerNote}>
-                  <p>
-                    Pour devenir testeur, le plus simple est le formulaire d’inscription : tu reçois ensuite le lien
-                    pour installer l’appli de test.
-                  </p>
-                  <ButtonLink href={site.testerFormUrl} icon={<ArrowRight aria-hidden />}>
-                    M’inscrire comme testeur
-                  </ButtonLink>
-                </div>
-              ) : (
-                <>
-                  <div className={styles.field}>
-                    <label htmlFor={nameId}>
-                      Ton prénom <span className={styles.optional}>(facultatif)</span>
-                    </label>
-                    <input
-                      id={nameId}
-                      type="text"
-                      autoComplete="given-name"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Ex. : Grâce"
-                    />
+                {topicId === 'testeur' ? (
+                  <div className={styles.testerNote}>
+                    <p>
+                      Pour devenir testeur, le plus simple est le formulaire d’inscription : tu reçois ensuite le lien
+                      pour installer l’appli de test.
+                    </p>
+                    <ButtonLink href={site.testerFormUrl} icon={<ArrowRight aria-hidden />}>
+                      M’inscrire comme testeur
+                    </ButtonLink>
                   </div>
-                  <div className={styles.field}>
-                    <label htmlFor={messageId}>
-                      Ton message <span aria-hidden>*</span>
-                    </label>
-                    <textarea
-                      id={messageId}
-                      rows={6}
-                      required
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      placeholder={topic ? topic.hint : 'Choisis d’abord une rubrique, puis écris ton message.'}
-                    />
-                  </div>
-                  <button type="submit" className={styles.submit} disabled={!topic || !message.trim()}>
-                    Écrire le message <ArrowRight aria-hidden />
-                  </button>
-                  <p className={styles.privacy} role="status">
-                    {opened
-                      ? `Ta messagerie s’est ouverte avec le message prêt : il ne reste qu’à l’envoyer. Rien ne s’ouvre ? Écris-nous à ${site.contactEmail}.`
-                      : 'Le message s’ouvre dans ta propre messagerie, prêt à envoyer. Ce site n’enregistre rien.'}
-                  </p>
-                </>
-              )}
-            </form>
+                ) : (
+                  <>
+                    <div className={styles.row2}>
+                      <div className={styles.field}>
+                        <label htmlFor={nameId}>
+                          Ton prénom <span className={styles.optional}>(facultatif)</span>
+                        </label>
+                        <input
+                          id={nameId}
+                          type="text"
+                          autoComplete="given-name"
+                          maxLength={contactLimits.name}
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          placeholder="Ex. : Grâce"
+                        />
+                      </div>
+                      <div className={styles.field}>
+                        <label htmlFor={emailId}>
+                          Ton e-mail <span aria-hidden>*</span>
+                        </label>
+                        <input
+                          id={emailId}
+                          type="email"
+                          autoComplete="email"
+                          required
+                          maxLength={contactLimits.email}
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          placeholder="Pour pouvoir te répondre"
+                        />
+                      </div>
+                    </div>
+                    <div className={styles.field}>
+                      <label htmlFor={messageId}>
+                        Ton message <span aria-hidden>*</span>
+                      </label>
+                      <textarea
+                        id={messageId}
+                        rows={6}
+                        required
+                        minLength={contactLimits.messageMin}
+                        maxLength={contactLimits.messageMax}
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        placeholder={topic ? topic.hint : 'Choisis d’abord une rubrique, puis écris ton message.'}
+                      />
+                    </div>
+
+                    {/* Piège à robots : invisible pour les personnes, à laisser vide. */}
+                    <div className={styles.trap} aria-hidden>
+                      <label>
+                        Site web
+                        <input
+                          type="text"
+                          tabIndex={-1}
+                          autoComplete="off"
+                          value={website}
+                          onChange={(e) => setWebsite(e.target.value)}
+                        />
+                      </label>
+                    </div>
+
+                    <button type="submit" className={styles.submit} disabled={!canSend || status === 'sending'}>
+                      {status === 'sending' ? 'Envoi en cours…' : 'Envoyer le message'} <ArrowRight aria-hidden />
+                    </button>
+
+                    <div ref={statusRef} tabIndex={-1} role="status" className={styles.statusBox}>
+                      {status === 'error' && topic && (
+                        <p className={styles.error}>
+                          L’envoi n’a pas marché. Réessaie dans un moment, ou{' '}
+                          <a href={mailtoLink(topic, name.trim(), message.trim())}>envoie-le depuis ta messagerie</a> (à{' '}
+                          {site.contactEmail}).
+                        </p>
+                      )}
+                    </div>
+                    <p className={styles.privacy}>
+                      Ton message nous arrive par e-mail pour qu’on puisse te répondre. Le site ne le garde pas et ne
+                      s’en sert pour rien d’autre. <Link to={routes.privacy}>En savoir plus</Link>
+                    </p>
+                  </>
+                )}
+              </form>
+            )}
           </Reveal>
 
           <aside className={styles.aside}>
