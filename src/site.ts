@@ -25,6 +25,10 @@ export type SocialId = (typeof socials)[number]['id']
 
 export const routes = {
   home: '/',
+  features: '/fonctionnalites',
+  about: '/a-propos',
+  faq: '/questions',
+  contact: '/contact',
   privacy: '/confidentialite',
   terms: '/conditions',
 } as const

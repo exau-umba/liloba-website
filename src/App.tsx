@@ -1,6 +1,10 @@
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout.tsx'
+import { AboutPage } from './pages/AboutPage.tsx'
+import { ContactPage } from './pages/ContactPage.tsx'
+import { FaqPage } from './pages/FaqPage.tsx'
+import { FeaturesPage } from './pages/FeaturesPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
 import { routes } from './site.ts'
@@ -14,6 +18,10 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route path={routes.home} element={<HomePage />} />
+        <Route path={routes.features} element={<FeaturesPage />} />
+        <Route path={routes.about} element={<AboutPage />} />
+        <Route path={routes.faq} element={<FaqPage />} />
+        <Route path={routes.contact} element={<ContactPage />} />
         <Route
           path={routes.privacy}
           element={
