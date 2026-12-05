@@ -23,9 +23,9 @@ export function LegalPage({ markdown, title, siteNote }: Props) {
 
   return (
     <article>
-      <header className={styles.banner}>
+      <header className={`brand-bg ${styles.banner}`}>
         <div className="container">
-          <p className={styles.eyebrow}>Informations</p>
+          <p className="eyebrow-pill">Informations</p>
           <h1>{heading}</h1>
         </div>
       </header>

@@ -60,8 +60,7 @@ function SectionHeading({
 
 function Hero() {
   return (
-    <section className={styles.hero} aria-labelledby="hero-title">
-      <div className={styles.glow} aria-hidden />
+    <section className={`brand-bg ${styles.hero}`} aria-labelledby="hero-title">
       <div className={`container ${styles.heroInner}`}>
         <div className={styles.intro}>
           <p className={styles.pill}>
@@ -110,7 +109,6 @@ function Hero() {
         </div>
 
         <div className={`${styles.intro} ${styles.introZoom} ${styles.stage}`} style={{ animationDelay: '200ms' }}>
-          <div className={styles.stageRings} aria-hidden />
           <div className={styles.stageDemo}>
             <SearchDemo />
           </div>
@@ -228,7 +226,7 @@ function Features() {
                   <span>{row.example.label}</span> {row.example.value}
                 </p>
               </div>
-              <div className={styles.rowVisual} aria-hidden>
+              <div className={`brand-bg ${styles.rowVisual}`} aria-hidden>
                 {row.visual}
               </div>
             </Reveal>
@@ -353,10 +351,10 @@ const commitments = [
 
 function Why() {
   return (
-    <section id="engagements" className={styles.why}>
+    <section id="engagements" className={`brand-bg ${styles.why}`}>
       <div className={`container ${styles.whyInner}`}>
         <Reveal className={styles.whyText}>
-          <p className={`eyebrow ${styles.eyebrowOnDark}`}>Pourquoi Liloba</p>
+          <p className="eyebrow-pill">Pourquoi Liloba ?</p>
           <h2>
             La Parole, <span className="highlight">partout</span> avec toi.
           </h2>
