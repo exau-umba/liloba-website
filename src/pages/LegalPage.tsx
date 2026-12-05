@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
 import Markdown from 'react-markdown'
+import { usePageTitle } from '../components/usePageTitle.ts'
 import styles from './LegalPage.module.css'
 
 type Props = {
@@ -11,12 +11,7 @@ type Props = {
 }
 
 export function LegalPage({ markdown, title, siteNote }: Props) {
-  useEffect(() => {
-    document.title = `${title} · Liloba`
-    return () => {
-      document.title = 'Liloba : retrouve n’importe quel verset en quelques mots'
-    }
-  }, [title])
+  usePageTitle(title)
 
   // Le titre « # … » du fichier devient l'en-tête vert de la page.
   const [, heading = title, body = markdown] = markdown.match(/^#\s+(.+?)\r?\n([\s\S]*)$/) ?? []

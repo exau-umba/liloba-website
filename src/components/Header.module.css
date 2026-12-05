@@ -69,6 +69,12 @@
   color: var(--green);
 }
 
+.nav ul a.active {
+  background: rgba(11, 93, 75, 0.1);
+  color: var(--green);
+  font-weight: 600;
+}
+
 .menuButton {
   display: none;
   align-items: center;

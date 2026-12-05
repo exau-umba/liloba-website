@@ -48,20 +48,20 @@
   color: #fff;
 }
 
-/* Sur la barre crème du pied de page : pastilles vertes, plus grandes. */
-.onCream a {
+/* Sur un bloc vert : pastilles crème, plus grandes. */
+.onGreen a {
   width: 50px;
   height: 50px;
-  background: var(--green);
-  color: var(--cream);
+  background: var(--cream);
+  color: var(--green);
 }
 
-.onCream svg {
+.onGreen svg {
   width: 22px;
   height: 22px;
 }
 
-.onCream a:hover {
+.onGreen a:hover {
   background: var(--coral);
   color: #fff;
 }

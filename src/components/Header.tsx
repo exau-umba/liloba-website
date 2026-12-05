@@ -1,16 +1,16 @@
 import { Menu, Xmark } from 'iconoir-react'
 import { useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import logo from '../assets/brand/logo-horizontal.svg'
-import { site } from '../site.ts'
+import { routes, site } from '../site.ts'
 import { ButtonLink } from './ButtonLink.tsx'
 import styles from './Header.module.css'
 
 const navItems = [
-  { href: '/#fonctionnalites', label: 'Fonctionnalités' },
-  { href: '/#engagements', label: 'Pourquoi Liloba' },
-  { href: '/#comment-ca-marche', label: 'Comment ça marche' },
-  { href: '/#questions', label: 'Questions' },
+  { href: routes.features, label: 'Fonctionnalités' },
+  { href: routes.about, label: 'À propos' },
+  { href: routes.faq, label: 'Questions' },
+  { href: routes.contact, label: 'Contact' },
 ]
 
 export function Header() {
@@ -36,7 +36,9 @@ export function Header() {
             <ul>
               {navItems.map((item) => (
                 <li key={item.href}>
-                  <Link to={item.href}>{item.label}</Link>
+                  <NavLink to={item.href} className={({ isActive }) => (isActive ? styles.active : undefined)}>
+                    {item.label}
+                  </NavLink>
                 </li>
               ))}
             </ul>

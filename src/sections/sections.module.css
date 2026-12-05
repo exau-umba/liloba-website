@@ -45,6 +45,12 @@
   border-radius: 26px;
 }
 
+.moreLink {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
 /* ---------- Haut de page (sombre) ---------- */
 
 /* Entrée du haut de page : jouée au chargement (pas besoin de défiler). */

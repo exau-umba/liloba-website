@@ -11,7 +11,7 @@ const icons: Record<SocialId, ReactNode> = {
 }
 
 /** Icônes des réseaux de Liloba. Liens simples : aucun widget ni script des réseaux n'est chargé. */
-export function SocialLinks({ tone = 'dark' }: { tone?: 'dark' | 'light' | 'onCream' }) {
+export function SocialLinks({ tone = 'dark' }: { tone?: 'dark' | 'light' | 'onGreen' }) {
   return (
     <ul className={`${styles.list} ${styles[tone]}`}>
       {socials.map((s) => (
