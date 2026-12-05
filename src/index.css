@@ -37,6 +37,8 @@
   --coral: #e8573a;
   --coral-dark: #c9442a;
   --cream: #fff8ec;
+  /* Vert nuit : haut de page et bandeaux sombres (fin du dégradé de marque, assombrie). */
+  --night: #031f19;
   --gradient: linear-gradient(135deg, var(--green-light) 0%, var(--green) 55%, var(--green-dark) 100%);
   /* Fonds sous du texte : on part du vert Parole, pour garder le contraste du texte corail clair. */
   --gradient-text: linear-gradient(135deg, var(--green) 0%, #084a3c 55%, var(--green-dark) 100%);
@@ -141,6 +143,35 @@ button {
   .container {
     padding-inline: 32px;
   }
+}
+
+.highlight {
+  /* Mot mis en avant dans un titre : pastille corail, texte blanc (titre grand et gras : contraste suffisant). */
+  display: inline-block;
+  padding: 0 0.22em 0.04em;
+  border-radius: 0.22em;
+  background: var(--coral);
+  color: #fff;
+  line-height: 1.15;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Retour à la ligne voulu seulement sur grand écran. */
+@media (max-width: 640px) {
+  .br-wide {
+    display: none;
+  }
+}
+
+.eyebrow {
+  color: var(--coral-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .visually-hidden {
