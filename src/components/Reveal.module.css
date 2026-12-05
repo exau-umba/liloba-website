@@ -1,0 +1,38 @@
+/* Apparition au défilement, en CSS seul (Chrome, Edge, Safari récents). Ailleurs : contenu visible tout de suite. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry var(--reveal-start, 5%) entry calc(var(--reveal-start, 5%) + 40%);
+    }
+
+    .fade {
+      animation-name: reveal-fade;
+    }
+
+    .zoom {
+      animation-name: reveal-zoom;
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes reveal-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(24px);
+  }
+}
